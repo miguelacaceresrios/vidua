@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidua · Detector</title>
+<link rel="icon" href="docs/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Vidua</h1>
+  <nav>
+    <a href="index.html" class="act">Detector</a>
+    <a href="simulador.html">Simulador</a>
+  </nav>
+  <p>Analiza un usuario real de GitHub y busca anillos de seguidores. Solo lectura.</p>
+  <span id="rate"></span>
+</header>
+<main>
+  <aside class="izq">
+    <label for="user">Usuario de GitHub</label>
+    <input id="user" type="text" placeholder="ej. octocat" autocomplete="off" spellcheck="false">
+
+    <label for="token">Token (opcional)</label>
+    <input id="token" type="password" placeholder="ghp_… / github_pat_…" autocomplete="off">
+    <div class="hint">Sin token: 60 peticiones/hora. Con token: 5000. Usa uno <b>sin ningún permiso</b>: solo se leen datos públicos. Se queda en memoria; no se guarda.</div>
+
+    <div class="row" style="margin-top:6px">
+      <div><label for="pages">Páginas</label><input id="pages" type="number" min="1" max="10" value="1"></div>
+      <div><label for="sample">Muestra</label><input id="sample" type="number" min="5" max="300" value="25"></div>
+      <div><label for="ring">Anillo</label><input id="ring" type="number" min="0" max="25" value="5"></div>
+    </div>
+    <div class="hint">Páginas = listas de 100 seguidores/seguidos. Muestra = cuentas que se puntúan. Anillo = cuentas sospechosas que se cruzan par a par.</div>
+    <div id="budget"></div>
+
+    <div class="btns">
+      <button class="primary" id="go">Analizar</button>
+      <button id="stop" disabled>Detener</button>
+      <button id="demo" title="Datos inventados para ver cómo se ve un anillo">Demo</button>
+      <button id="csv" disabled title="Descarga las cuentas analizadas">Exportar CSV</button>
+    </div>
+    <div id="log"></div>
+  </aside>
+
+  <section class="lienzo">
+    <canvas id="graph"></canvas>
+    <div class="vacio" id="empty"><div>Escribe un usuario y pulsa <b>Analizar</b>, o prueba la <b>Demo</b>.<br>
+      <span style="font-size:12px">Rueda = zoom · arrastrar fondo = mover · arrastrar nodo = recolocar · doble clic = abrir perfil</span></div></div>
+    <div id="tip"></div>
+    <div class="leyenda">
+      Riesgo<span class="dot" style="background:var(--ok)"></span>bajo<span class="dot" style="background:var(--warn)"></span>medio<span class="dot" style="background:var(--bad)"></span>alto<span class="dot" style="background:#6e7681"></span>sin datos<br>
+      Aristas<span class="ln" style="background:#8b949e"></span>con el usuario<span class="ln" style="background:var(--bad)"></span>entre vecinos (anillo) · gruesa = mutua
+    </div>
+  </section>
+
+  <aside class="der">
+    <div id="summary"><p class="muted">Aquí aparecerá el veredicto.</p></div>
+    <div id="detail"></div>
+    <h3 id="listTitle" style="display:none">Cuentas analizadas</h3>
+    <div id="list"></div>
+  </aside>
+</main>
+<script src="src/comun.js"></script>
+<script src="src/puntuacion.js"></script>
+<script src="src/grafo.js"></script>
+<script src="src/detector.js"></script>
+</body>
+</html>

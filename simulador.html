@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidua · Simulador</title>
+<link rel="icon" href="docs/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Vidua</h1>
+  <nav>
+    <a href="index.html">Detector</a>
+    <a href="simulador.html" class="act">Simulador</a>
+  </nav>
+  <p>Una red inventada con una granja de seguidores dentro. Cambia su estrategia y mira si el detector la atrapa.</p>
+</header>
+<main>
+  <aside class="izq" id="controles">
+    <div class="sec">Estrategias típicas</div>
+    <div class="btns" style="margin-top:8px">
+      <button data-preset="descarada" title="Bio F4F, sigue a miles, cuenta nueva, todos se siguen">Descarada</button>
+      <button data-preset="camuflada" title="Perfiles que parecen reales, pero todos se siguen entre sí">Camuflada</button>
+      <button data-preset="mezclada" title="Camuflada y además sigue a mucha gente real">Mezclada</button>
+      <button data-preset="escondida" title="Camuflada y anillo disperso">Escondida</button>
+    </div>
+
+    <div class="sec">La granja</div>
+    <div id="sl-granja"></div>
+    <div class="sec">El mundo</div>
+    <div id="sl-mundo"></div>
+    <label for="semilla">Semilla</label>
+    <div style="display:flex;gap:6px"><input id="semilla" type="number" min="1" value="7"><button id="otra" title="Genera otra red con los mismos ajustes">Otra</button></div>
+    <div class="hint">La misma semilla genera siempre la misma red.</div>
+    <div class="sec">El detector</div>
+    <div id="sl-detector"></div>
+
+    <label class="check"><input type="checkbox" id="verdad" checked> Mostrar la verdad (quién es granja)</label>
+    <div class="btns"><button id="csv">Exportar CSV</button></div>
+  </aside>
+
+  <section class="lienzo">
+    <canvas id="graph"></canvas>
+    <div id="tip"></div>
+    <div class="leyenda">
+      Riesgo según el detector<span class="dot" style="background:var(--ok)"></span>bajo<span class="dot" style="background:var(--warn)"></span>medio<span class="dot" style="background:var(--bad)"></span>alto · ⌜⌟ = marcada<br>
+      <span id="ley-verdad">Verdad<span class="sq" style="background:#8b949e"></span>granja<span class="dot" style="background:#8b949e"></span>real
+      <span class="ln" style="background:var(--bad)"></span>dentro del anillo<span class="ln" style="background:var(--warn)"></span>anzuelo a reales</span>
+    </div>
+  </section>
+
+  <aside class="der">
+    <div id="resumen"></div>
+    <h3>Qué pasó</h3>
+    <ul class="leccion" id="leccion"></ul>
+    <h3>Qué señal atrapa a quién</h3>
+    <table class="matriz" id="senales"></table>
+    <h3>Cuentas con más riesgo</h3>
+    <div id="detail"></div>
+    <div id="list"></div>
+  </aside>
+</main>
+<script src="src/comun.js"></script>
+<script src="src/puntuacion.js"></script>
+<script src="src/grafo.js"></script>
+<script src="src/vidua.js"></script>
+<script src="src/simulador.js"></script>
+</body>
+</html>
