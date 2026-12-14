@@ -107,13 +107,34 @@ function reclasificar() {
 }
 
 /* ---------------- Panel ---------------- */
+// Barra apilada de la granja: atrapadas por perfil + atrapadas por red + escapadas = total.
+function barraGranja(total) {
+  let perfil = 0, redes = 0;
+  det.forEach(d => {
+    if (!red.cuentas[d.i].granja || !d.marcada) return;
+    d.perfil >= d.red ? perfil++ : redes++;
+  });
+  const partes = [
+    { nombre: "Por perfil", n: perfil, color: "var(--text)" },
+    { nombre: "Por red", n: redes, color: "#6b7079" },
+    { nombre: "Escapadas", n: total - perfil - redes, color: "var(--line-2)" },
+  ];
+  const w = n => total ? n / total * 100 : 0;
+  return el("div", {},
+    el("div", { className: "bar", title: "Cuentas de la granja según qué las delató" },
+      ...partes.map(p => el("div", { style: `width:${w(p.n)}%;background:${p.color}`, title: `${p.nombre}: ${p.n}` }))),
+    el("div", { className: "suma" },
+      ...partes.flatMap((p, i) => [i ? "+" : null,
+        el("span", {}, el("i", { style: `background:${p.color}` }), p.nombre + " ", el("b", {}, String(p.n)))]),
+      el("span", { className: "igual" }, "= ", el("b", {}, String(total)))));
+}
 function pintarPanel() {
   const m = Vidua.medir(red, det);
   const total = m.vp + m.fn;
   $("#resumen").replaceChildren(el("div", { className: "card" },
     el("div", { className: "verdict", style: "color:" + (m.recall >= 0.9 ? "var(--ok)" : m.recall >= 0.5 ? "var(--warn)" : "var(--bad)") },
       `Atrapó ${m.vp} de ${total} cuentas de la granja`),
-    el("div", { className: "bar" }, el("div", { style: `width:${Math.round(m.recall * 100)}%;background:var(--text)` })),
+    barraGranja(total),
     el("div", { className: "metrics" },
       el("span", {}, "Atrapadas", el("b", {}, Math.round(m.recall * 100) + "%")),
       el("span", {}, "Falsas alarmas", el("b", {}, String(m.fp))),

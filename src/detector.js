@@ -120,7 +120,13 @@ function renderSummary(t, ringInfo, isDemo) {
   const susp = scored.filter(n => n.score >= 50).length;
   const share = scored.length ? susp / scored.length : 0;
   const density = ringInfo?.density ?? null;
-  const total = Math.round(0.4 * own.score + 0.35 * share * 100 + 0.25 * (density ?? share) * 100);
+  // las tres partes de la suma, ya ponderadas
+  const partes = [
+    { nombre: "Perfil", valor: 0.4 * own.score, op: 1 },
+    { nombre: "Vecinos", valor: 0.35 * share * 100, op: 0.65 },
+    { nombre: density == null ? "Anillo (estimado)" : "Anillo", valor: 0.25 * (density ?? share) * 100, op: 0.35 },
+  ];
+  const total = Math.round(partes.reduce((s, p) => s + p.valor, 0));
   const [label, color] = total >= 55 ? ["Patrón de granja de seguidores", "var(--bad)"]
                        : total >= 30 ? ["Señales mixtas", "var(--warn)"]
                        : ["Parece orgánico", "var(--ok)"];
@@ -128,7 +134,12 @@ function renderSummary(t, ringInfo, isDemo) {
   $("#summary").replaceChildren(el("div", { className: "card" },
     el("div", { className: "muted", style: "font-size:12px" }, "@" + t.login, isDemo && el("span", { className: "tag demo" }, "datos de demo")),
     el("div", { className: "verdict", style: "color:" + color }, label),
-    el("div", { className: "bar" }, el("div", { style: `width:${total}%;background:${color}` })),
+    el("div", { className: "bar", title: "Cada tramo es una parte de la puntuación" },
+      ...partes.map(p => el("div", { style: `width:${p.valor}%;background:${color};opacity:${p.op}`, title: `${p.nombre}: ${Math.round(p.valor)}` }))),
+    el("div", { className: "suma" },
+      ...partes.flatMap((p, i) => [i ? "+" : null,
+        el("span", {}, el("i", { style: `background:${color};opacity:${p.op}` }), p.nombre + " ", el("b", {}, String(Math.round(p.valor))))]),
+      el("span", { className: "igual" }, "= ", el("b", {}, String(total)))),
     el("div", { className: "metrics" },
       el("span", {}, "Puntuación", el("b", {}, total + "/100")),
       el("span", {}, "Perfil propio", el("b", {}, own.score + "/100")),

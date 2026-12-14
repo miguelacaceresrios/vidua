@@ -32,6 +32,7 @@ Registro vivo de mejoras. Cada una entra con un nivel; al cerrarse pasa a **Hech
 
 | Fecha | Mejora | Evidencia |
 |---|---|---|
+| 2026-12-13 | Barras que muestran la suma: veredicto = perfil + vecinos + anillo; granja = por perfil + por red + escapadas | Capturas de Demo (34 + 15 + 20 = 69) y Mezclada (0 + 4 + 26 = 30); 11 tests pasan |
 | 2026-12-13 | Primer commit y subida a GitHub, sin coautor | `git log` en miguelacaceresrios/vidua |
 | 2026-12-13 | Banner con el título del proyecto y capturas con la estética nueva | `docs/banner.png`, `docs/detector.png`, `docs/camuflada.png`, `docs/escondida.png` |
 | 2026-12-13 | Sliders propios: pista de 4px, tramo recorrido en negro, control redondo con foco visible (Edge/Chrome y Firefox) | Captura con la estrategia Escondida: los rellenos de 20 %, 30 % y 100 % coinciden y los botones de estrategia los actualizan |

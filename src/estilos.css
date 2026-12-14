@@ -107,7 +107,12 @@ canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 14px; background: var(--panel); }
 .verdict { font-size: 18px; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; }
 .bar { height: 6px; background: var(--card); border-radius: 3px; margin: 12px 0; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.bar { display: flex; gap: 2px; }
 .bar > div { height: 100%; border-radius: 3px; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.suma { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 11.5px; white-space: nowrap; color: var(--muted); margin: -4px 0 12px; }
+.suma i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+.suma b { font: 500 12px var(--mono); color: var(--text); }
+.suma .igual { margin-left: auto; }
 .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 12px; color: var(--muted); }
 .metrics span { display: flex; flex-direction: column; }
 .metrics b { font: 500 15px var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
